@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liderazgo Consciente | Consultoría & Coaching Ejecutivo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:    #f5f0e8;
+      --cream:   #fdfaf4;
+      --stone:   #d6cfc0;
+      --bark:    #8b7355;
+      --forest:  #3d5a47;
+      --deep:    #2a3d30;
+      --text:    #2c2c2c;
+      --muted:   #6b6b6b;
+      --gold:    #b8975a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(253, 250, 244, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--stone);
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.1rem; letter-spacing: .15em;
+      color: var(--forest); font-weight: normal;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none; display: flex; gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none; color: var(--muted);
+      font-size: .85rem; letter-spacing: .1em;
+      text-transform: uppercase; font-family: 'Helvetica Neue', sans-serif;
+      transition: color .2s;
+    }
+
+    nav a:hover { color: var(--forest); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--deep) 0%, var(--forest) 55%, #5a7a5f 100%);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 8rem 2rem 5rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-eyebrow {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: .8rem; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      font-weight: normal; color: #fff;
+      line-height: 1.2; max-width: 700px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic; color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 1.1rem; color: rgba(255,255,255,.75);
+      max-width: 520px; margin-bottom: 3rem;
+      font-family: 'Helvetica Neue', sans-serif; font-weight: 300;
+    }
+
+    .btn {
+      display: inline-block; padding: .9rem 2.4rem;
+      border: 1px solid var(--gold); color: var(--gold);
+      text-decoration: none; font-family: 'Helvetica Neue', sans-serif;
+      font-size: .85rem; letter-spacing: .15em; text-transform: uppercase;
+      transition: background .25s, color .25s;
+    }
+
+    .btn:hover { background: var(--gold); color: var(--deep); }
+
+    .btn-solid {
+      background: var(--forest); color: #fff;
+      border-color: var(--forest);
+    }
+
+    .btn-solid:hover { background: var(--deep); color: #fff; border-color: var(--deep); }
+
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: rgba(255,255,255,.4);
+      font-family: 'Helvetica Neue', sans-serif; font-size: .7rem;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+
+    .scroll-hint::after {
+      content: ''; display: block;
+      width: 1px; height: 40px; background: rgba(255,255,255,.25);
+      animation: scrollLine 1.6s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: .75rem; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--bark);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: normal; color: var(--deep);
+      line-height: 1.25; margin-bottom: 1.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem; color: var(--muted);
+      font-family: 'Helvetica Neue', sans-serif; font-weight: 300;
+      max-width: 580px; line-height: 1.8;
+    }
+
+    /* ── INTRO ── */
+    .intro { background: var(--sand); }
+
+    .intro-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+
+    .intro-quote {
+      font-size: 1.5rem; line-height: 1.5;
+      color: var(--forest); font-style: italic;
+      border-left: 3px solid var(--gold);
+      padding-left: 1.5rem;
+    }
+
+    .intro-quote cite {
+      display: block; margin-top: 1rem;
+      font-style: normal; font-size: .85rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      color: var(--muted); letter-spacing: .1em;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--cream); }
+
+    .services-header { margin-bottom: 4rem; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: var(--stone);
+    }
+
+    .service-card {
+      background: var(--cream);
+      padding: 3rem 2.5rem;
+      position: relative; overflow: hidden;
+      transition: background .3s;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--gold);
+      transition: height .4s ease;
+    }
+
+    .service-card:hover { background: var(--sand); }
+    .service-card:hover::before { height: 100%; }
+
+    .service-number {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: .75rem; letter-spacing: .3em;
+      color: var(--gold); margin-bottom: 1.5rem;
+    }
+
+    .service-icon {
+      font-size: 2.2rem; margin-bottom: 1.2rem;
+      display: block; line-height: 1;
+    }
+
+    .service-card h3 {
+      font-size: 1.35rem; font-weight: normal;
+      color: var(--deep); margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .service-card p {
+      font-size: .95rem; color: var(--muted);
+      font-family: 'Helvetica Neue', sans-serif;
+      font-weight: 300; line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-features {
+      list-style: none; margin-bottom: 2rem;
+    }
+
+    .service-features li {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: .85rem; color: var(--bark);
+      padding: .35rem 0; border-bottom: 1px solid var(--stone);
+      display: flex; align-items: center; gap: .6rem;
+    }
+
+    .service-features li::before {
+      content: '—'; color: var(--gold); flex-shrink: 0;
+    }
+
+    /* ── APPROACH ── */
+    .approach { background: var(--deep); color: #fff; }
+
+    .approach .section-title { color: #fff; }
+    .approach .section-label { color: var(--gold); }
+
+    .pillars {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; margin-top: 4rem;
+    }
+
+    .pillar {
+      padding: 2rem 0;
+      border-top: 1px solid rgba(255,255,255,.15);
+    }
+
+    .pillar-num {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 2.5rem; color: rgba(255,255,255,.1);
+      line-height: 1; margin-bottom: 1rem;
+    }
+
+    .pillar h4 {
+      font-size: 1.05rem; font-weight: normal;
+      color: var(--gold); margin-bottom: .75rem;
+    }
+
+    .pillar p {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: .9rem; color: rgba(255,255,255,.6);
+      font-weight: 300; line-height: 1.7;
+    }
+
+    /* ── IMPACT ── */
+    .impact { background: var(--sand); }
+
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 3rem; margin: 4rem 0;
+    }
+
+    .metric { text-align: center; }
+
+    .metric-value {
+      font-size: 3.5rem; color: var(--forest);
+      line-height: 1; margin-bottom: .5rem;
+    }
+
+    .metric-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: .85rem; color: var(--muted);
+      letter-spacing: .1em;
+    }
+
+    .testimonials {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; margin-top: 4rem;
+    }
+
+    .testimonial {
+      background: var(--cream);
+      padding: 2.5rem; border-left: 3px solid var(--forest);
+    }
+
+    .testimonial p {
+      font-size: 1rem; color: var(--text);
+      line-height: 1.8; margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: .8rem; color: var(--muted);
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--cream); }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 5rem; align-items: start;
+    }
+
+    .about-portrait {
+      aspect-ratio: 3/4;
+      background: var(--stone);
+      position: relative; overflow: hidden;
+    }
+
+    .about-portrait::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, var(--deep) 100%);
+    }
+
+    .portrait-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; opacity: .3;
+    }
+
+    .about-content h2 { margin-bottom: 1.5rem; }
+
+    .about-content p {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: .95rem; color: var(--muted);
+      font-weight: 300; line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .credentials {
+      margin-top: 2.5rem;
+      display: flex; flex-direction: column; gap: .8rem;
+    }
+
+    .credential {
+      display: flex; align-items: center; gap: 1rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: .85rem; color: var(--bark);
+    }
+
+    .credential::before {
+      content: '✦'; color: var(--gold); font-size: .7rem; flex-shrink: 0;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: linear-gradient(160deg, var(--deep) 0%, var(--forest) 100%);
+      text-align: center;
+    }
+
+    .contact .section-title { color: #fff; }
+    .contact .section-label { color: var(--gold); }
+
+    .contact p {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 1rem; color: rgba(255,255,255,.65);
+      font-weight: 300; max-width: 500px;
+      margin: 0 auto 3rem; line-height: 1.8;
+    }
+
+    .contact-form {
+      max-width: 560px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%; padding: .9rem 1.2rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #fff; font-family: 'Helvetica Neue', sans-serif;
+      font-size: .9rem; font-weight: 300;
+      outline: none; transition: border-color .2s;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(255,255,255,.35); }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus { border-color: var(--gold); }
+
+    .contact-form select option { background: var(--deep); }
+
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+
+    .contact-form .btn { align-self: center; cursor: pointer; background: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a2420;
+      padding: 3rem 2rem;
+      text-align: center;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: .8rem; color: rgba(255,255,255,.3);
+      letter-spacing: .1em;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .intro-grid,
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .pillars { grid-template-columns: repeat(2, 1fr); }
+
+      .metrics { grid-template-columns: 1fr; gap: 2rem; }
+
+      .testimonials { grid-template-columns: 1fr; }
+
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <span class="logo">Liderazgo Consciente</span>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#enfoque">Enfoque</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <p class="hero-eyebrow">Consultoría · Facilitación · Coaching Ejecutivo</p>
+  <h1>Liderar desde <em>adentro</em> para transformar afuera</h1>
+  <p>Acompañamos a líderes y organizaciones a desarrollar una conciencia más profunda de sí mismos para generar un impacto genuino y sostenible.</p>
+  <a href="#servicios" class="btn">Conoce los servicios</a>
+  <div class="scroll-hint">Explora</div>
+</section>
+
+<!-- ── INTRO ── -->
+<section class="intro" id="intro">
+  <div class="container intro-grid">
+    <div>
+      <p class="section-label">¿Qué es el liderazgo consciente?</p>
+      <h2 class="section-title">Un liderazgo que parte del ser, no solo del hacer</h2>
+      <p class="section-subtitle">El liderazgo consciente integra autoconocimiento, presencia y propósito. No se trata solo de alcanzar resultados, sino de cómo los alcanzas: con qué nivel de energía, desde qué valores y con qué impacto en quienes te rodean.</p>
+    </div>
+    <blockquote class="intro-quote">
+      "La calidad de tu liderazgo está determinada por la calidad de tu presencia. Todo lo demás es consecuencia."
+      <cite>— Principio del Liderazgo Consciente</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="services-header">
+      <p class="section-label">Servicios</p>
+      <h2 class="section-title">Tres caminos hacia la transformación</h2>
+      <p class="section-subtitle">Cada modalidad está diseñada para atender distintos momentos y necesidades del líder y su organización.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- Consultoría -->
+      <div class="service-card">
+        <p class="service-number">01</p>
+        <span class="service-icon">◈</span>
+        <h3>Consultoría de Liderazgo Consciente</h3>
+        <p>Diagnóstico y acompañamiento estratégico para organizaciones que quieren evolucionar su cultura de liderazgo desde la conciencia y los valores.</p>
+        <ul class="service-features">
+          <li>Diagnóstico de cultura organizacional</li>
+          <li>Diseño de programas de liderazgo</li>
+          <li>Acompañamiento en procesos de cambio</li>
+          <li>Desarrollo de líderes internos</li>
+          <li>Evaluación 360° consciente</li>
+        </ul>
+        <a href="#contacto" class="btn btn-solid">Solicitar información</a>
+      </div>
+
+      <!-- Facilitación -->
+      <div class="service-card">
+        <p class="service-number">02</p>
+        <span class="service-icon">◉</span>
+        <h3>Facilitación de Equipos y Retiros</h3>
+        <p>Experiencias transformadoras para equipos directivos que buscan alinearse, resolver conflictos y elevar su nivel de colaboración colectiva.</p>
+        <ul class="service-features">
+          <li>Talleres de consciencia grupal</li>
+          <li>Retiros de liderazgo (1–3 días)</li>
+          <li>Facilitación de conversaciones difíciles</li>
+          <li>Team building desde la vulnerabilidad</li>
+          <li>Procesos de visión y propósito compartido</li>
+        </ul>
+        <a href="#contacto" class="btn btn-solid">Solicitar información</a>
+      </div>
+
+      <!-- Coaching -->
+      <div class="service-card">
+        <p class="service-number">03</p>
+        <span class="service-icon">◎</span>
+        <h3>Coaching Ejecutivo Individual</h3>
+        <p>Un proceso profundo y personalizado de acompañamiento para líderes que desean ampliar su autoconciencia y elevar su efectividad personal.</p>
+        <ul class="service-features">
+          <li>Sesiones individuales 1:1 (60–90 min)</li>
+          <li>Programas de 3, 6 o 12 meses</li>
+          <li>Trabajo con creencias limitantes</li>
+          <li>Integración cuerpo–mente–emoción</li>
+          <li>Seguimiento entre sesiones</li>
+        </ul>
+        <a href="#contacto" class="btn btn-solid">Solicitar información</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── APPROACH ── -->
+<section class="approach" id="enfoque">
+  <div class="container">
+    <p class="section-label">Mi enfoque</p>
+    <h2 class="section-title">Cuatro dimensiones del líder consciente</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h4>Autoconciencia</h4>
+        <p>Conocer tus patrones, creencias y emociones para elegir cómo responder en lugar de solo reaccionar.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h4>Presencia Plena</h4>
+        <p>Habitar el momento con toda tu atención, creando la calidad de conexión que inspira y mueve a otros.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h4>Propósito Claro</h4>
+        <p>Liderar desde el para qué más profundo, no solo desde metas externas, generando motivación intrínseca.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <h4>Impacto Regenerativo</h4>
+        <p>Tomar decisiones que generen valor sostenible para las personas, la organización y el entorno.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACT ── -->
+<section class="impact">
+  <div class="container">
+    <p class="section-label">Resultados</p>
+    <h2 class="section-title">El cambio que los líderes reportan</h2>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">+200</div>
+        <div class="metric-label">Líderes acompañados</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">12+</div>
+        <div class="metric-label">Años de experiencia</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">40+</div>
+        <div class="metric-label">Organizaciones transformadas</div>
+      </div>
+    </div>
+
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>"El proceso de coaching cambió la forma en que me relaciono con mi equipo. Pasé de controlar a confiar, y los resultados mejoraron de maneras que no esperaba."</p>
+        <span class="testimonial-author">— Directora General, empresa tecnológica</span>
+      </div>
+      <div class="testimonial">
+        <p>"El retiro con mi equipo directivo fue el punto de inflexión que necesitábamos. Se abrieron conversaciones que llevábamos años evitando y salimos alineados como nunca."</p>
+        <span class="testimonial-author">— CEO, grupo empresarial familiar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about" id="sobre-mi">
+  <div class="container about-grid">
+    <div class="about-portrait">
+      <div class="portrait-placeholder">◉</div>
+    </div>
+    <div class="about-content">
+      <p class="section-label">Sobre mí</p>
+      <h2 class="section-title">Acompañar desde la experiencia vivida</h2>
+      <p>Soy consultora, facilitadora y coach ejecutiva certificada con más de doce años acompañando a líderes y equipos en procesos de transformación profunda. Mi trabajo integra el desarrollo organizacional con la psicología transpersonal, el mindfulness y el coaching sistémico.</p>
+      <p>He trabajado con ejecutivos de empresas Fortune 500, startups en crecimiento y organizaciones del tercer sector en América Latina y Europa. Creo que el liderazgo más efectivo surge cuando el líder se conoce a sí mismo y actúa desde esa autenticidad.</p>
+      <p>Mi propia travesía de autoconocimiento es el fundamento de mi práctica profesional. No enseño lo que no he vivido.</p>
+      <div class="credentials">
+        <div class="credential">Coaching Ejecutivo Certificado — ICF (PCC)</div>
+        <div class="credential">Máster en Desarrollo Organizacional</div>
+        <div class="credential">Certificación en Liderazgo Consciente — The Conscious Leadership Group</div>
+        <div class="credential">Formación en Psicología Transpersonal e Inteligencia Emocional</div>
+        <div class="credential">Facilitadora certificada en Comunicación No Violenta (CNV)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contacto">
+  <div class="container">
+    <p class="section-label">Comencemos</p>
+    <h2 class="section-title">Una conversación lo cambia todo</h2>
+    <p>Cuéntame sobre tu momento actual y exploremos juntos qué tipo de acompañamiento puede servirte mejor. La primera conversación es sin compromiso.</p>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Tu nombre" required />
+        <input type="email" placeholder="Tu correo electrónico" required />
+      </div>
+      <input type="text" placeholder="Tu organización o empresa" />
+      <select>
+        <option value="" disabled selected>¿Qué servicio te interesa?</option>
+        <option>Consultoría de Liderazgo Consciente</option>
+        <option>Facilitación de Equipos / Retiro</option>
+        <option>Coaching Ejecutivo Individual</option>
+        <option>No lo sé aún, quiero explorar</option>
+      </select>
+      <textarea placeholder="Cuéntame brevemente tu situación o lo que estás buscando…"></textarea>
+      <button type="submit" class="btn">Enviar mensaje →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 Liderazgo Consciente &nbsp;·&nbsp; Todos los derechos reservados</p>
+  <p style="margin-top:.5rem; opacity:.5;">Diseñado con presencia y propósito</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Mensaje enviado ✓';
+    btn.style.borderColor = '#b8975a';
+    btn.style.color = '#b8975a';
+    btn.disabled = true;
+  }
+</script>
+
+</body>
+</html>
